@@ -1,0 +1,1155 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PickMe • Панель сотрудника ПВЗ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --wb-gradient: linear-gradient(135deg, #481173 0%, #b5259e 100%);
+            --accent: #ff3b30;
+            --bg: #f5f5f7;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --danger: #ff3b30;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --info: #2196F3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #1d1d1f;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        /* ШАПКА */
+        .header {
+            background: var(--wb-gradient);
+            padding: 40px 30px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* МЕТРИКИ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid var(--accent);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .stat-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .stat-card .num {
+            display: block;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1d1d1f;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .label {
+            color: #666;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .stat-card .change {
+            font-size: 0.9rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .change.positive {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success);
+        }
+
+        .change.negative {
+            background: rgba(255, 59, 48, 0.1);
+            color: var(--danger);
+        }
+
+        /* ТАБЫ */
+        .tabs {
+            display: flex;
+            background: white;
+            border-bottom: 1px solid #e8e8ed;
+            padding: 0 30px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 20px 30px;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: #1d1d1f;
+        }
+
+        .tab-btn.active {
+            color: var(--accent);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px 3px 0 0;
+        }
+
+        /* КОНТЕНТ ТАБОВ */
+        .tab-content {
+            padding: 30px;
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* КАРТОЧКИ */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1d1d1f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i {
+            color: var(--accent);
+        }
+
+        /* ГРИДЫ */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        /* ФОРМЫ И ИНПУТЫ */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1d1d1f;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e8e8ed;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1);
+        }
+
+        /* КНОПКИ */
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--wb-gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(72, 17, 115, 0.3);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-large {
+            padding: 16px 32px;
+            font-size: 1.1rem;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* БЕЙДЖИ */
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(255, 152, 0, 0.1);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background: rgba(255, 59, 48, 0.1);
+            color: var(--danger);
+        }
+
+        .badge-info {
+            background: rgba(33, 150, 243, 0.1);
+            color: var(--info);
+        }
+
+        /* ТАБЛИЦЫ */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #e8e8ed;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            background: #f8f9fa;
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #1d1d1f;
+            border-bottom: 1px solid #e8e8ed;
+        }
+
+        .data-table td {
+            padding: 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* СХЕМА СКЛАДА */
+        .warehouse-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .warehouse-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .warehouse-section h4 {
+            margin-bottom: 15px;
+            color: #1d1d1f;
+        }
+
+        .shelf-btn {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: white;
+            border: 2px solid #e8e8ed;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .shelf-btn:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .shelf-btn.active {
+            background: var(--wb-gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* QR КОД */
+        .qr-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #e8e8ed;
+            margin-top: 20px;
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: #f5f5f7;
+            margin: 0 auto 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-weight: 600;
+        }
+
+        /* ФУТЕР */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .footer p {
+            color: #999;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* АДАПТИВНОСТЬ */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                padding: 0 15px;
+            }
+            
+            .tab-btn {
+                padding: 15px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ШАПКА -->
+        <header class="header">
+            <h1><i class="fas fa-box"></i> PickMe • Панель сотрудника ПВЗ</h1>
+            <p>Управление возвратами, выдача товаров и аналитика в реальном времени</p>
+        </header>
+
+        <!-- СТАТИСТИКА -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-sync-alt icon"></i>
+                <span class="label">Товаров в PickMe</span>
+                <span class="num">24</span>
+                <span class="change positive">+8 за день</span>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-check-circle icon"></i>
+                <span class="label">Продано сегодня</span>
+                <span class="num">12</span>
+                <span class="change positive">2 400 ₽ бонусов</span>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock icon"></i>
+                <span class="label">Среднее время</span>
+                <span class="num">6.2 ч</span>
+                <span class="change positive">-1.3 ч</span>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-trophy icon"></i>
+                <span class="label">Рейтинг ПВЗ</span>
+                <span class="num">#3/128</span>
+                <span class="change positive">↑ 2 позиции</span>
+            </div>
+        </section>
+
+        <!-- ТАБЫ -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="returns">
+                <i class="fas fa-sync-alt"></i> Обработка возвратов
+            </button>
+            <button class="tab-btn" data-tab="issue">
+                <i class="fas fa-shopping-cart"></i> Выдача товаров
+            </button>
+            <button class="tab-btn" data-tab="analytics">
+                <i class="fas fa-chart-bar"></i> Аналитика
+            </button>
+            <button class="tab-btn" data-tab="settings">
+                <i class="fas fa-cog"></i> Настройки
+            </button>
+        </div>
+
+        <!-- ВКЛАДКА 1: ОБРАБОТКА ВОЗВРАТОВ -->
+        <div class="tab-content active" id="returns-tab">
+            <div class="grid-2">
+                <!-- Сканнер -->
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-barcode"></i> Сканирование товара</h3>
+                    <div class="form-group">
+                        <label class="form-label">Штрих-код возврата</label>
+                        <input type="text" class="form-input" id="barcode-input" value="2001234567890" placeholder="Отсканируйте или введите код">
+                    </div>
+                    <button class="btn btn-primary btn-block btn-large" onclick="scanBarcode()">
+                        <i class="fas fa-search"></i> Найти товар
+                    </button>
+                    
+                    <div id="product-info" style="display: none; margin-top: 25px; padding: 20px; background: #f8f9fa; border-radius: 12px;">
+                        <h4 style="margin-bottom: 15px;">📱 iPhone 14 Pro 256GB</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div>
+                                <p><strong>Категория:</strong> Электроника</p>
+                                <p><strong>Цена:</strong> 89 990 ₽</p>
+                                <p><strong>Покупатель:</strong> Иванов А.И.</p>
+                            </div>
+                            <div>
+                                <p><strong>Причина:</strong> Не подошёл размер</p>
+                                <p><strong>Состояние:</strong> <span class="badge badge-success">Новый</span></p>
+                                <p><strong>Дата возврата:</strong> Сегодня, 14:30</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Действия -->
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-play-circle"></i> Действие с товаром</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Выберите действие:</label>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <label style="display: flex; align-items: center; gap: 10px;">
+                                <input type="radio" name="action" value="pickme" checked>
+                                <span>📦 Отправить в PickMe (85 490 ₽)</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 10px;">
+                                <input type="radio" name="action" value="warehouse">
+                                <span>🚚 Возврат на склад</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 10px;">
+                                <input type="radio" name="action" value="inspection">
+                                <span>🔍 Отложить на проверку</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Цена в PickMe (₽)</label>
+                        <input type="range" id="price-slider" min="50000" max="89990" value="85490" step="1000" class="form-input" style="padding: 10px;">
+                        <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                            <span id="price-value">85 490 ₽</span>
+                            <span>Скидка: <span id="discount-value">28%</span></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Срок продажи</label>
+                        <select class="form-input" id="ttl-select">
+                            <option value="6">6 часов</option>
+                            <option value="12">12 часов</option>
+                            <option value="24" selected>24 часа</option>
+                            <option value="48">48 часов</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-success btn-block btn-large" onclick="addToPickMe()">
+                        <i class="fas fa-check-circle"></i> Подтвердить добавление в PickMe
+                    </button>
+
+                    <!-- Быстрые действия -->
+                    <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #e8e8ed;">
+                        <h4 style="margin-bottom: 15px;"><i class="fas fa-bolt"></i> Быстрые действия</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <button class="btn" onclick="newReturn()">
+                                <i class="fas fa-plus"></i> Новый возврат
+                            </button>
+                            <button class="btn" onclick="printLabels()">
+                                <i class="fas fa-print"></i> Печать этикеток
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА 2: ВЫДАЧА ТОВАРОВ -->
+        <div class="tab-content" id="issue-tab">
+            <div class="grid-2">
+                <!-- Сканирование QR -->
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-qrcode"></i> Выдача товара покупателю</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">QR-код покупателя</label>
+                        <input type="text" class="form-input" id="qr-input" value="PICKME-ORDER-1002" placeholder="Отсканируйте QR-код">
+                    </div>
+                    
+                    <button class="btn btn-primary btn-block" onclick="findOrder()">
+                        <i class="fas fa-search"></i> Найти заказ
+                    </button>
+                    
+                    <div id="order-info" style="margin-top: 25px; padding: 20px; background: #f8f9fa; border-radius: 12px; display: none;">
+                        <h4 style="margin-bottom: 15px;">✅ Заказ найден</h4>
+                        <p><strong>Товар:</strong> Кроссовки Nike Air Max</p>
+                        <p><strong>Цена:</strong> 12 490 ₽</p>
+                        <p><strong>Покупатель:</strong> Петров И.С.</p>
+                        <p><strong>Телефон:</strong> +7 (999) 987-65-43</p>
+                        <p><strong>Местоположение:</strong> Секция C-2</p>
+                        
+                        <button class="btn btn-success btn-block" style="margin-top: 15px;" onclick="issueProduct()">
+                            <i class="fas fa-check"></i> Подтвердить выдачу
+                        </button>
+                    </div>
+                    
+                    <!-- QR генератор -->
+                    <div class="qr-box">
+                        <h4 style="margin-bottom: 15px;"><i class="fas fa-qrcode"></i> Генератор QR-кодов</h4>
+                        <div class="qr-placeholder">
+                            <i class="fas fa-qrcode" style="font-size: 3rem; color: #999;"></i>
+                        </div>
+                        <button class="btn btn-info" style="margin-top: 10px;" onclick="generateQR()">
+                            <i class="fas fa-sync"></i> Сгенерировать QR
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Карта склада -->
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-warehouse"></i> Карта склада</h3>
+                    
+                    <div class="warehouse-grid">
+                        <div class="warehouse-section">
+                            <h4><i class="fas fa-mobile-alt"></i> Секция A</h4>
+                            <p style="font-size: 0.9rem; color: #666; margin-bottom: 15px;">Электроника</p>
+                            <button class="shelf-btn">A-1</button>
+                            <button class="shelf-btn">A-2</button>
+                            <button class="shelf-btn active">A-3</button>
+                            <button class="shelf-btn">A-4</button>
+                        </div>
+                        
+                        <div class="warehouse-section">
+                            <h4><i class="fas fa-tshirt"></i> Секция B</h4>
+                            <p style="font-size: 0.9rem; color: #666; margin-bottom: 15px;">Одежда</p>
+                            <button class="shelf-btn active">B-1</button>
+                            <button class="shelf-btn">B-2</button>
+                            <button class="shelf-btn">B-3</button>
+                            <button class="shelf-btn">B-4</button>
+                        </div>
+                        
+                        <div class="warehouse-section">
+                            <h4><i class="fas fa-fire"></i> Секция C</h4>
+                            <p style="font-size: 0.9rem; color: #666; margin-bottom: 15px;">PickMe СРОЧНО</p>
+                            <button class="shelf-btn">C-1</button>
+                            <button class="shelf-btn active">C-2</button>
+                            <button class="shelf-btn">C-3</button>
+                            <button class="shelf-btn">C-4</button>
+                        </div>
+                    </div>
+                    
+                    <!-- История выдач -->
+                    <div style="margin-top: 25px;">
+                        <h4 style="margin-bottom: 15px;"><i class="fas fa-history"></i> Последние операции</h4>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Время</th>
+                                        <th>Товар</th>
+                                        <th>Сумма</th>
+                                        <th>Статус</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>14:30</td>
+                                        <td>Кроссовки Nike</td>
+                                        <td>12 490 ₽</td>
+                                        <td><span class="badge badge-success">✅</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>14:15</td>
+                                        <td>Платье Zara</td>
+                                        <td>4 990 ₽</td>
+                                        <td><span class="badge badge-success">✅</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>13:45</td>
+                                        <td>Наушники Sony</td>
+                                        <td>8 990 ₽</td>
+                                        <td><span class="badge badge-success">✅</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА 3: АНАЛИТИКА -->
+        <div class="tab-content" id="analytics-tab">
+            <div class="grid-2">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-chart-line"></i> Эффективность ПВЗ</h3>
+                    <div style="height: 300px; background: #f8f9fa; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #666; font-weight: 600;">
+                        📈 График продаж за неделю
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-chart-pie"></i> Распределение по категориям</h3>
+                    <div style="height: 300px; background: #f8f9fa; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #666; font-weight: 600;">
+                        🥧 Круговая диаграмма бонусов
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Детальная статистика -->
+            <div class="grid-3" style="margin-top: 25px;">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-percentage"></i> Конверсия</h3>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: #1d1d1f;">38%</div>
+                        <span class="change positive">+12%</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-ruble-sign"></i> Средний чек</h3>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: #1d1d1f;">8 240 ₽</div>
+                        <span class="change positive">+540 ₽</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-clock"></i> Время обработки</h3>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: #1d1d1f;">12 мин</div>
+                        <span class="change positive">-3 мин</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА 4: НАСТРОЙКИ -->
+        <div class="tab-content" id="settings-tab">
+            <div class="grid-2">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-cog"></i> Настройки ПВЗ</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Название ПВЗ</label>
+                        <input type="text" class="form-input" value="ПВЗ на Арбате">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Адрес</label>
+                        <input type="text" class="form-input" value="ул. Арбат, 25">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Часы работы</label>
+                        <input type="text" class="form-input" value="09:00 - 22:00">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Телефон</label>
+                        <input type="text" class="form-input" value="+7 (999) 123-45-67">
+                    </div>
+                    
+                    <button class="btn btn-primary btn-block" onclick="saveSettings()">
+                        <i class="fas fa-save"></i> Сохранить настройки
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-users"></i> Персонал</h3>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Сотрудник</th>
+                                    <th>Должность</th>
+                                    <th>Статус</th>
+                                    <th>Продажи</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Иванов И.И.</td>
+                                    <td>Оператор</td>
+                                    <td><span class="badge badge-success">Онлайн</span></td>
+                                    <td>5</td>
+                                </tr>
+                                <tr>
+                                    <td>Петрова А.С.</td>
+                                    <td>Оператор</td>
+                                    <td><span class="badge badge-success">Онлайн</span></td>
+                                    <td>7</td>
+                                </tr>
+                                <tr>
+                                    <td>Сидоров В.В.</td>
+                                    <td>Менеджер</td>
+                                    <td><span class="badge badge-warning">Перерыв</span></td>
+                                    <td>12</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Уведомления -->
+                    <div style="margin-top: 25px;">
+                        <h4 style="margin-bottom: 15px;"><i class="fas fa-bell"></i> Уведомления</h4>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <label style="display: flex; align-items: center; gap: 10px;">
+                                <input type="checkbox" checked>
+                                <span>Новые возвраты</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 10px;">
+                                <input type="checkbox" checked>
+                                <span>Новые заказы</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 10px;">
+                                <input type="checkbox" checked>
+                                <span>Срочные товары</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ФУТЕР -->
+        <footer class="footer">
+            <p>© 2025 PickMe • Умная панель сотрудника ПВЗ</p>
+            <p>Версия 2.1.4 • Последнее обновление: сегодня 15:30</p>
+        </footer>
+    </div>
+
+    <script>
+        // Переключение вкладок
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Убираем активный класс у всех кнопок
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Добавляем активный класс текущей кнопке
+                this.classList.add('active');
+                
+                // Скрываем все вкладки
+                document.querySelectorAll('.tab-content').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                
+                // Показываем выбранную вкладку
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+
+        // Слайдер цены
+        const priceSlider = document.getElementById('price-slider');
+        const priceValue = document.getElementById('price-value');
+        const discountValue = document.getElementById('discount-value');
+        const originalPrice = 89990;
+        
+        priceSlider.addEventListener('input', function() {
+            const price = parseInt(this.value);
+            const discount = Math.round((1 - price / originalPrice) * 100);
+            
+            priceValue.textContent = price.toLocaleString('ru-RU') + ' ₽';
+            discountValue.textContent = discount + '%';
+        });
+
+        // Сканирование штрих-кода
+        function scanBarcode() {
+            const barcode = document.getElementById('barcode-input').value;
+            const productInfo = document.getElementById('product-info');
+            
+            if (barcode.trim() !== '') {
+                productInfo.style.display = 'block';
+                
+                // Анимация
+                productInfo.style.animation = 'fadeIn 0.5s ease';
+                
+                // Обновляем слайдер цены
+                priceSlider.value = 85490;
+                priceValue.textContent = '85 490 ₽';
+                discountValue.textContent = '28%';
+                
+                showNotification('✅ Товар найден! iPhone 14 Pro 256GB', 'success');
+            } else {
+                showNotification('❌ Введите штрих-код', 'error');
+            }
+        }
+
+        // Добавление в PickMe
+        function addToPickMe() {
+            const price = priceSlider.value;
+            const ttl = document.getElementById('ttl-select').value;
+            
+            // Показываем анимацию успеха
+            showNotification(`🎉 Товар добавлен в PickMe! Цена: ${parseInt(price).toLocaleString('ru-RU')} ₽, TTL: ${ttl} ч`, 'success');
+            
+            // Имитация загрузки
+            document.querySelector('button[onclick="addToPickMe()"]').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Обработка...';
+            document.querySelector('button[onclick="addToPickMe()"]').disabled = true;
+            
+            // Через 2 секунды возвращаем кнопку
+            setTimeout(() => {
+                document.querySelector('button[onclick="addToPickMe()"]').innerHTML = '<i class="fas fa-check-circle"></i> Подтвердить добавление в PickMe';
+                document.querySelector('button[onclick="addToPickMe()"]').disabled = false;
+                
+                // Добавляем эффект "конфетти"
+                confettiEffect();
+            }, 2000);
+        }
+
+        // Поиск заказа по QR
+        function findOrder() {
+            const qrCode = document.getElementById('qr-input').value;
+            const orderInfo = document.getElementById('order-info');
+            
+            if (qrCode.includes('PICKME')) {
+                orderInfo.style.display = 'block';
+                orderInfo.style.animation = 'fadeIn 0.5s ease';
+                
+                // Подсвечиваем нужную полку на складе
+                document.querySelectorAll('.shelf-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                document.querySelector('.shelf-btn:nth-child(4)').classList.add('active');
+                
+                showNotification('✅ Заказ найден! Кроссовки Nike Air Max', 'success');
+            } else {
+                showNotification('❌ QR-код не распознан', 'error');
+            }
+        }
+
+        // Выдача товара
+        function issueProduct() {
+            showNotification('✅ Товар выдан успешно! Чек отправлен покупателю.', 'success');
+            
+            // Анимация
+            document.querySelector('button[onclick="issueProduct()"]').innerHTML = '<i class="fas fa-check"></i> Выдано!';
+            document.querySelector('button[onclick="issueProduct()"]').style.background = '#4CAF50';
+            
+            // Через 3 секунды обновляем таблицу истории
+            setTimeout(() => {
+                const table = document.querySelector('.data-table tbody');
+                const newRow = document.createElement('tr');
+                const now = new Date();
+                const time = `${now.getHours()}:${now.getMinutes().toString().padStart(2, '0')}`;
+                
+                newRow.innerHTML = `
+                    <td>${time}</td>
+                    <td>Кроссовки Nike</td>
+                    <td>12 490 ₽</td>
+                    <td><span class="badge badge-success">✅</span></td>
+                `;
+                
+                table.prepend(newRow);
+                
+                // Возвращаем кнопку в исходное состояние
+                document.querySelector('button[onclick="issueProduct()"]').innerHTML = '<i class="fas fa-check"></i> Подтвердить выдачу';
+                document.querySelector('button[onclick="issueProduct()"]').style.background = '';
+                
+                // Обновляем статистику
+                const soldElement = document.querySelector('.stat-card:nth-child(2) .num');
+                const currentSold = parseInt(soldElement.textContent);
+                soldElement.textContent = currentSold + 1;
+            }, 3000);
+        }
+
+        // Генерация QR
+        function generateQR() {
+            const qrPlaceholder = document.querySelector('.qr-placeholder');
+            qrPlaceholder.innerHTML = '<i class="fas fa-qrcode" style="font-size: 5rem; color: #481173;"></i>';
+            qrPlaceholder.style.background = 'white';
+            qrPlaceholder.style.border = '2px dashed #481173';
+            
+            showNotification('🎫 QR-код сгенерирован: PICKME-' + Math.floor(100000 + Math.random() * 900000), 'info');
+        }
+
+        // Новый возврат
+        function newReturn() {
+            document.getElementById('barcode-input').value = '';
+            document.getElementById('product-info').style.display = 'none';
+            document.getElementById('barcode-input').focus();
+            showNotification('🔄 Готово к сканированию нового возврата', 'info');
+        }
+
+        // Печать этикеток
+        function printLabels() {
+            showNotification('🖨️ Этикетки отправлены на печать', 'info');
+        }
+
+        // Сохранение настроек
+        function saveSettings() {
+            showNotification('⚙️ Настройки сохранены успешно!', 'success');
+        }
+
+        // Уведомления
+        function showNotification(message, type) {
+            // Создаем элемент уведомления
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                border-radius: 10px;
+                color: white;
+                font-weight: 600;
+                z-index: 1000;
+                animation: fadeIn 0.3s ease;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            `;
+            
+            if (type === 'success') {
+                notification.style.background = 'linear-gradient(90deg, #4CAF50, #45a049)';
+            } else if (type === 'error') {
+                notification.style.background = 'linear-gradient(90deg, #ff3b30, #e53935)';
+            } else {
+                notification.style.background = 'linear-gradient(90deg, #2196F3, #1976D2)';
+            }
+            
+            document.body.appendChild(notification);
+            
+            // Удаляем уведомление через 3 секунды
+            setTimeout(() => {
+                notification.style.animation = 'fadeOut 0.5s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 3000);
+        }
+
+        // Эффект конфетти
+        function confettiEffect() {
+            const colors = ['#FF6B00', '#FF3B30', '#4CAF50', '#2196F3', '#9C27B0'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.cssText = `
+                    position: fixed;
+                    width: 10px;
+                    height: 10px;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    top: 50%;
+                    left: 50%;
+                    border-radius: 50%;
+                    z-index: 999;
+                    pointer-events: none;
+                `;
+                
+                document.body.appendChild(confetti);
+                
+                // Анимация
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 15 + Math.random() * 10;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+                
+                let x = 50;
+                let y = 50;
+                
+                const animate = () => {
+                    x += vx;
+                    y += vy;
+                    vy += 0.5; // гравитация
+                    
+                    confetti.style.left = x + '%';
+                    confetti.style.top = y + '%';
+                    confetti.style.opacity = 1 - (y / 100);
+                    
+                    if (y < 100) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        document.body.removeChild(confetti);
+                    }
+                };
+                
+                animate();
+            }
+        }
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            // Добавляем CSS для fadeOut анимации
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeOut {
+                    from { opacity: 1; transform: translateY(0); }
+                    to { opacity: 0; transform: translateY(-20px); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Авто-фокус на поле сканирования
+            document.getElementById('barcode-input').focus();
+            
+            // Инициализация слайдера
+            priceSlider.dispatchEvent(new Event('input'));
+        });
+    </script>
+</body>
+</html>
